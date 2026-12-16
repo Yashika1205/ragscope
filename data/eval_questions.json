@@ -1,10 +1,20 @@
-[ 
-  {"question": "What does RAG combine?", "keywords": ["retriever"]}, 
-  {"question": "Why use overlap in fixed-size chunking?", "keywords": ["overlap", "boundary"]}, 
-  {"question": "How many dimensions does all-MiniLM-L6-v2 produce?", "keywords": ["384"]}, 
-  {"question": "Which vector databases store embeddings?", "keywords": ["ChromaDB", "FAISS"]}, 
-  {"question": "What happens if k is too large?", "keywords": ["adds noise"]}, 
-  {"question": "What does faithfulness measure?", "keywords": ["supported by the retrieved context"]}, 
-  {"question": "How is retrieval measured?", "keywords": ["hit rate", "reciprocal rank"]}, 
-  {"question": "How can hallucination be reduced?", "keywords": ["Grounding"]} 
-] 
+[
+  {"question": "What does RAG combine?", "keywords": ["retriever"]},
+  {"question": "Why use overlap in fixed-size chunking?", "keywords": ["overlap", "boundary"]},
+  {"question": "How many dimensions does all-MiniLM-L6-v2 produce?", "keywords": ["384"]},
+  {"question": "Which vector databases store embeddings?", "keywords": ["ChromaDB", "FAISS"]},
+  {"question": "What happens if k is too large?", "keywords": ["adds noise"]},
+  {"question": "What does faithfulness measure?", "keywords": ["supported by the retrieved context"]},
+  {"question": "How is retrieval measured?", "keywords": ["hit rate", "reciprocal rank"]},
+  {"question": "How can hallucination be reduced?", "keywords": ["Grounding"]},
+  {"question": "What does the Transformer dispense with?", "keywords": ["dispensing"]},
+  {"question": "What is scaled dot-product attention?", "keywords": ["Scaled Dot-Product"]},
+  {"question": "What positional encoding does the Transformer use?", "keywords": ["sinusoidal", "sine and cosine"]},
+  {"question": "Which optimizer was used to train the Transformer?", "keywords": ["Adam"]},
+  {"question": "What BLEU score did the big Transformer get on English-to-German?", "keywords": ["28.4"]},
+  {"question": "What are the two RAG formulations?", "keywords": ["RAG-Sequence", "RAG-Token"]},
+  {"question": "What retriever does RAG use?", "keywords": ["DPR", "Dense Passage Retriever"]},
+  {"question": "What generator model does RAG use?", "keywords": ["BART"]},
+  {"question": "What does RAG use as its document index?", "keywords": ["Wikipedia"]},
+  {"question": "What is non-parametric memory in RAG?", "keywords": ["non-parametric"]}
+]
