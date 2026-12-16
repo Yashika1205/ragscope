@@ -1,8 +1,20 @@
 import streamlit as st 
  
+from src.loader import load_directory 
+from src.pipeline import RAGPipeline 
+ 
 st.set_page_config(page_title="RAGScope", layout="wide") 
 st.title("RAGScope") 
 st.caption("Evaluate and compare RAG pipelines: chunking strategy, chunk size and top-k.") 
+ 
+ 
+@st.cache_resource(show_spinner="Indexing documents...") 
+def get_pipeline(strategy, chunk_size, top_k): 
+    name = f"app_{strategy}_{chunk_size}_{top_k}" 
+    pipe = RAGPipeline(strategy, chunk_size, chunk_size // 10, top_k, name) 
+    pipe.index(load_directory()) 
+    return pipe 
+ 
  
 with st.sidebar: 
     st.header("Pipeline settings") 
@@ -13,8 +25,17 @@ with st.sidebar:
 tab_ask, tab_eval = st.tabs(["Ask", "Experiments"]) 
  
 with tab_ask: 
-    st.write("Question answering will go here.") 
-    st.write(f"Current settings: {strategy}, chunk size {chunk_size}, top-k {top_k}") 
+    pipe = get_pipeline(strategy, chunk_size, top_k) 
+    st.write(f"Indexed **{pipe.num_chunks}** chunks.") 
+    question = st.text_input("Ask a question about your documents") 
+    if question: 
+        out = pipe.ask(question) 
+        st.subheader("Answer") 
+        st.write(out["answer"]) 
+        st.subheader("Retrieved context") 
+        for c in out["contexts"]: 
+            with st.expander(f"{c['source']} #{c['chunk_id']} (score {c['score']})"): 
+                st.write(c["text"]) 
  
 with tab_eval: 
     st.write("Experiment results will go here.") 
