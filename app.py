@@ -1,3 +1,4 @@
+import plotly.express as px 
 import pandas as pd 
 from src.experiment import RESULTS_FILE, run_experiments, save_results 
 import streamlit as st 
@@ -55,3 +56,7 @@ with tab_eval:
         st.dataframe(df, use_container_width=True) 
         best = df.sort_values(["hit_rate", "mrr"], ascending=False).iloc[0] 
         st.success(f"Best by hit rate then MRR: {best['strategy']}, chunk size {int(best['chunk_size'])}, top-k {int(best['top_k'])}") 
+        metric = st.selectbox("Metric", ["hit_rate", "mrr", "context_precision", "answer_relevance", "faithfulness"]) 
+        plot_df = df.assign(config=df["strategy"] + " / " + df["chunk_size"].astype(str), top_k=df["top_k"].astype(str)) 
+        fig = px.bar(plot_df, x="config", y=metric, color="top_k", barmode="group", title=f"{metric} by configuration") 
+        st.plotly_chart(fig, use_container_width=True) 
