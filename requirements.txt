@@ -1,9 +1,12 @@
-chromadb
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
 sentence-transformers
+chromadb
 pypdf
 python-dotenv
 pandas
-streamlit
+numpy
+streamlit==1.68.0
 plotly
-ragas
-pytest 
+openai
+pytest
